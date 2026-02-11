@@ -1,0 +1,9 @@
+{
+  "name": "campus-connect-billing",
+  "version": "1.0.0",
+  "description": "Billing and invoice generator for Gurukul Educations",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
