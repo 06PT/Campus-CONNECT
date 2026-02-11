@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gurukul Educations | Billing & Invoice Generator</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: #f5f7fb; }
+    .billing-wrapper { max-width: 980px; margin: 36px auto; padding: 24px; }
+    .billing-card { background: #fff; border-radius: 12px; box-shadow: 0 8px 25px rgba(22, 36, 66, .08); padding: 24px; }
+    .billing-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .billing-field label { display: block; font-weight: 700; margin-bottom: 7px; font-size: 14px; }
+    .billing-field input, .billing-field textarea, .billing-field select {
+      width: 100%; border: 1px solid #d5daea; border-radius: 8px; padding: 10px 12px; font-size: 14px;
+    }
+    .billing-field textarea { min-height: 110px; }
+    .billing-actions { margin-top: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .billing-btn {
+      border: 0; border-radius: 8px; background: #1a73e8; color: #fff; font-weight: 700;
+      font-size: 14px; padding: 10px 14px; cursor: pointer;
+    }
+    .billing-btn:hover { background: #145fc0; }
+    .billing-result { margin-top: 18px; border: 1px solid #b9d7ff; border-radius: 10px; background: #f0f7ff; padding: 14px; display: none; }
+    .billing-result a { color: #1158c7; font-weight: 700; word-break: break-all; }
+    .pill {
+      display: inline-block; background: #e3eeff; color: #0d4ea6; border-radius: 999px;
+      padding: 4px 11px; font-size: 12px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="billing-wrapper">
+    <div class="billing-card">
+      <h1 style="margin-top:0;">Gurukul Educations Billing System</h1>
+      <p style="margin-bottom: 22px; color:#59627a;">
+        Generate student invoices and automatically notify parents via mobile message with a
+        <strong>protected secure download link</strong>.
+      </p>
+
+      <form id="invoiceForm">
+        <div class="billing-grid">
+          <div class="billing-field">
+            <label for="studentName">Student Name</label>
+            <input id="studentName" name="studentName" required />
+          </div>
+
+          <div class="billing-field">
+            <label for="parentMobile">Parent Mobile Number</label>
+            <input id="parentMobile" name="parentMobile" pattern="[0-9+ ]{10,15}" placeholder="e.g. +919876543210" required />
+          </div>
+
+          <div class="billing-field">
+            <label for="grade">Class / Course</label>
+            <input id="grade" name="grade" required />
+          </div>
+
+          <div class="billing-field">
+            <label for="feeType">Fee Type</label>
+            <select id="feeType" name="feeType" required>
+              <option value="">Select fee type</option>
+              <option value="Tuition Fee">Tuition Fee</option>
+              <option value="Admission Fee">Admission Fee</option>
+              <option value="Exam Fee">Exam Fee</option>
+              <option value="Transport Fee">Transport Fee</option>
+            </select>
+          </div>
+
+          <div class="billing-field">
+            <label for="amount">Amount (₹)</label>
+            <input id="amount" name="amount" type="number" min="1" step="0.01" required />
+          </div>
+
+          <div class="billing-field">
+            <label for="dueDate">Due Date</label>
+            <input id="dueDate" name="dueDate" type="date" required />
+          </div>
+        </div>
+
+        <div class="billing-field" style="margin-top:16px;">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" placeholder="Optional details about this invoice"></textarea>
+        </div>
+
+        <div class="billing-actions">
+          <button class="billing-btn" type="submit" id="submitBtn">Generate Invoice + Send Mobile Alert</button>
+          <span class="pill">Download link expires in 7 days</span>
+        </div>
+      </form>
+
+      <div id="invoiceResult" class="billing-result" role="status" aria-live="polite">
+        <div id="resultText"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/billing-system.js"></script>
+</body>
+</html>
